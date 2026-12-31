@@ -31,9 +31,31 @@ But it has aged. It hasn't kept up with modern macOS, scans feel slow on today's
 | Linux (x86_64 and arm64)      | ✅ Supported     | Needs WebKitGTK 4.1: Ubuntu 22.04+, Debian 12+, Fedora 37+, Arch, and similar. Use the `.deb` on Debian/Ubuntu, the `.AppImage` (or build from source) elsewhere |
 | Windows                       | ❌ Not supported | The scanner relies on Unix file metadata                                      |
 
+## Install
+
+### Homebrew (recommended for macOS)
+
+```sh
+brew install luckyshot/tap/disk-analyzer-lite
+open "$(brew --prefix)/opt/disk-analyzer-lite/Disk Analyzer Lite.app"
+```
+
+This installs the published universal app and keeps it in Homebrew's folder. If you already have a copy in Applications, remove it so you don't open the old one by mistake.
+
+To update, quit Disk Analyzer Lite, then run:
+
+```sh
+brew update && brew upgrade luckyshot/tap/disk-analyzer-lite
+open "$(brew --prefix)/opt/disk-analyzer-lite/Disk Analyzer Lite.app"
+```
+
+### Download
+
+Download the latest `.dmg` (macOS) or `.AppImage` / `.deb` (Linux) from the [Releases](../../releases) page, or [build it yourself](#build-from-source). Each release lists SHA-256 checksums in `SHA256SUMS.txt` (check with `shasum -a 256 -c SHA256SUMS.txt --ignore-missing`).
+
 ## Quick start
 
-1. **Install:** download the latest `.dmg` (macOS) or `.AppImage` / `.deb` (Linux) from the [Releases](../../releases) page, or [build it yourself](#build-from-source). Each release lists SHA-256 checksums in `SHA256SUMS.txt` (check with `shasum -a 256 -c SHA256SUMS.txt --ignore-missing`).
+1. **Install** the app with [Homebrew or a download](#install).
 2. **Open the app** and choose **Home folder**, **Whole disk** or **Choose folder…**.
 3. **Spot the big blocks.** The largest rectangles are the largest files. Hover for details, double-click to zoom into a folder.
 4. **Clean up.** Select what you don't need (⌘/Ctrl-click for several), right-click → **Move to Trash**, and confirm.
@@ -41,7 +63,7 @@ But it has aged. It hasn't kept up with modern macOS, scans feel slow on today's
 
 > **Linux:** make the AppImage executable first (`chmod +x Disk*.AppImage`). On Arch, AppImages need `fuse2` (`sudo pacman -S fuse2`).
 >
-> **macOS:** the downloadable build isn't notarized yet. The first time you open it, right-click the app and choose **Open**. For complete scans, add the app under System Settings → Privacy & Security → **Full Disk Access**.
+> **macOS:** the `.dmg` build isn't notarized yet. If macOS blocks it, follow [Apple's instructions for opening an app you trust](https://support.apple.com/en-us/102445). For complete scans, add the app under System Settings → Privacy & Security → **Full Disk Access**.
 
 ## Build from source
 
