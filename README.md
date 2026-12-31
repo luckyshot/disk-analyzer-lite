@@ -42,6 +42,14 @@ open "$(brew --prefix)/opt/disk-analyzer-lite/Disk Analyzer Lite.app"
 
 This installs the published universal app and keeps it in Homebrew's folder. If you already have a copy in Applications, remove it so you don't open the old one by mistake.
 
+To show it in Applications, add a link. You only need to do this once, as it keeps working after updates:
+
+```sh
+ln -s "$(brew --prefix)/opt/disk-analyzer-lite/Disk Analyzer Lite.app" /Applications/
+```
+
+If you uninstall Disk Analyzer Lite later, move the link to the Trash too.
+
 To update, quit Disk Analyzer Lite, then run:
 
 ```sh
